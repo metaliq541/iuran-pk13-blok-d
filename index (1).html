@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistem Informasi Iuran Warga - Cikarang Griya Pratama Blok F</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f4f7f5;
+      color: #16221c;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; }
+      .print-area { box-shadow: none !important; border: 1px solid #d1d5db !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+  <!-- Header -->
+  <header class="relative z-30 bg-gradient-to-br from-[#0f3d2b] via-[#15523a] to-[#1e6b4c] text-white shadow-lg no-print">
+    <div class="max-w-6xl mx-auto px-4 py-5 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <div class="relative shrink-0">
+            <button type="button" onclick="handleLogoAction()" title="Logo Cikarang Griya Pratama - Blok F"
+              class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#23382e] to-[#111c17] border-2 border-amber-400/80 shadow-md flex items-center justify-center overflow-hidden group focus:outline-none">
+              <img id="appLogoImg" src="" alt="Logo Cikarang Griya Pratama Blok F" class="w-full h-full object-contain hidden" />
+              <svg id="defaultLogoSvg" viewBox="0 0 120 120" class="w-15 h-15" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#fde68a"/>
+                    <stop offset="50%" stop-color="#eab308"/>
+                    <stop offset="100%" stop-color="#a16207"/>
+                  </linearGradient>
+                  <linearGradient id="shieldBg" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#143326"/>
+                    <stop offset="100%" stop-color="#0a1a13"/>
+                  </linearGradient>
+                </defs>
+                <path d="M60 8 L104 26 L96 76 C92 95 77 107 60 114 C43 107 28 95 24 76 L16 26 Z" fill="url(#shieldBg)" stroke="url(#goldGrad)" stroke-width="4"/>
+                <path d="M34 42 L60 22 L86 42" fill="none" stroke="url(#goldGrad)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="54" y="34" width="12" height="10" rx="1.5" fill="none" stroke="url(#goldGrad)" stroke-width="2"/>
+                <text x="60" y="73" text-anchor="middle" font-size="34" font-weight="800" fill="url(#goldGrad)" font-family="Georgia, serif">F</text>
+                <path d="M14 78 H106 L100 88 L106 98 H14 L20 88 Z" fill="#122e22" stroke="url(#goldGrad)" stroke-width="2.2"/>
+                <text x="60" y="86.5" text-anchor="middle" font-size="7.2" font-weight="700" fill="#fde68a" letter-spacing="0.4">CIKARANG GRIYA PRATAMA</text>
+                <text x="60" y="95" text-anchor="middle" font-size="7.5" font-weight="800" fill="#fbbf24" letter-spacing="1.2">• BLOK F •</text>
+              </svg>
+            </button>
+            <button id="uploadLogoBtn" type="button" onclick="openLogoUpload()" title="Unggah Logo Kustom (Admin)"
+              class="hidden -bottom-1.5 -right-1.5 absolute w-7 h-7 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold shadow flex items-center justify-center border-2 border-[#0f3d2b]">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+            </button>
+            <input id="logoFileInput" type="file" accept="image/png,image/jpeg,image/webp" class="hidden" onchange="handleLogoFile(event)" />
+          </div>
+
+          <div>
+            <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-emerald-400/15 border border-emerald-300/30 text-emerald-100 text-xs font-semibold tracking-wide mb-1">
+              <span id="roleBadgeDot" class="w-2 h-2 rounded-full bg-emerald-300"></span>
+              <span id="roleBadgeText">MODE WARGA (LIHAT SAJA)</span>
+            </div>
+            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight leading-tight">
+              Perumahan Cikarang Griya Pratama - Blok F
+            </h1>
+            <p class="text-emerald-100/90 text-xs sm:text-sm mt-0.5">
+              Sistem Informasi Iuran Bulanan (IPL / Kas Lingkungan RT)
+            </p>
+          </div>
+        </div>
+
+        <!-- Action Buttons in Header -->
+        <div class="flex flex-wrap items-center gap-2 relative z-40">
+          <div class="flex items-center gap-1.5 bg-black/20 rounded-xl px-2.5 py-1.5 border border-white/15">
+            <label for="periodeSelect" class="text-xs text-emerald-100 font-medium">Periode:</label>
+            <select id="periodeSelect" onchange="changePeriode(this.value)"
+              class="bg-transparent text-white text-xs sm:text-sm font-bold focus:outline-none cursor-pointer">
+            </select>
+          </div>
+
+          <button id="exportCsvBtn" type="button" onclick="exportToCSV()"
+            class="hidden items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-bold shadow transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+            </svg>
+            Ekspor CSV
+          </button>
+
+          <button id="changePinBtn" type="button" onclick="gantiPinLangsung()"
+            class="hidden items-center gap-1.5 px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-semibold border border-white/20 transition cursor-pointer">
+            Ganti PIN
+          </button>
+
+          <button id="resetCustomLogoBtn" type="button" onclick="resetCustomLogo()"
+            class="hidden items-center gap-1 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-emerald-100 text-xs font-semibold border border-white/15 transition cursor-pointer">
+            Reset Logo
+          </button>
+
+          <button id="adminToggleBtn" type="button"
+            onclick="window.toggleAdminDirect && window.toggleAdminDirect()"
+            style="pointer-events: auto; touch-action: manipulation;"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white text-[#0f3d2b] hover:bg-emerald-50 active:scale-95 text-xs sm:text-sm font-extrabold shadow transition cursor-pointer select-none">
+            <span id="adminToggleLabel">Login Admin</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-6xl mx-auto px-4 py-6 sm:px-6 lg:px-8 space-y-6">
+    <!-- Info Banner -->
+    <div id="infoBanner" class="bg-white border border-emerald-900/10 rounded-2xl p-4 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="text-xs sm:text-sm text-slate-700">
+        <span id="bannerTitle" class="font-bold text-[#0f3d2b]">Tampilan Warga:</span>
+        <span id="bannerDesc">Anda dapat men-scroll dan memeriksa status iuran warga Blok F (Lunas / Belum Bayar) serta membuka kuitansi rumah yang sudah lunas. Input warga, pembayaran, pengeluaran kas, dan ekspor CSV khusus Admin.</span>
+      </div>
+      <div class="text-[11px] text-slate-500 shrink-0">
+        Data tersimpan lokal di perangkat ini
+      </div>
+    </div>
+
+    <!-- Summary Cards -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Total Saldo Kas Blok F</p>
+        <p id="totalSaldoKas" class="text-2xl font-extrabold text-[#0f3d2b] mt-1.5">Rp 0</p>
+        <p class="text-xs text-slate-500 mt-1">Akumulasi kas masuk dikurangi pengeluaran</p>
+      </div>
+
+      <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Pemasukan Periode Ini</p>
+        <p id="pemasukanBulanIni" class="text-2xl font-extrabold text-emerald-700 mt-1.5">Rp 0</p>
+        <p id="labelPeriodeMasuk" class="text-xs text-slate-500 mt-1">Bulan terpilih</p>
+      </div>
+
+      <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Pengeluaran Periode Ini</p>
+        <p id="pengeluaranBulanIni" class="text-2xl font-extrabold text-rose-600 mt-1.5">Rp 0</p>
+        <p id="labelPeriodeKeluar" class="text-xs text-slate-500 mt-1">Operasional & kas lingkungan</p>
+      </div>
+
+      <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+        <div class="flex items-center justify-between">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Kepatuhan Warga</p>
+          <span id="persenLunas" class="text-xs font-extrabold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">0%</span>
+        </div>
+        <p id="ringkasanJumlahLunas" class="text-2xl font-extrabold text-slate-900 mt-1.5">0 / 0 Rumah</p>
+        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mt-2.5">
+          <div id="progressBarLunas" class="h-full bg-emerald-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <div class="flex items-center gap-2 border-b border-slate-200 pb-3 no-print">
+      <button id="tabWargaBtn" type="button" onclick="switchTab('warga')"
+        class="px-4 py-2 rounded-xl text-sm font-bold bg-[#0f3d2b] text-white shadow-sm cursor-pointer">
+        Daftar Iuran Warga Blok F
+      </button>
+      <button id="tabKasBtn" type="button" onclick="switchTab('kas')"
+        class="px-4 py-2 rounded-xl text-sm font-bold bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 cursor-pointer">
+        Laporan Kas & Pengeluaran
+      </button>
+    </div>
+
+    <!-- TAB 1: WARGA -->
+    <section id="sectionWarga" class="space-y-4">
+      <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 no-print">
+        <div class="flex flex-col sm:flex-row gap-2.5 flex-1">
+          <input id="searchWarga" type="text" oninput="renderWarga()" placeholder="Cari nomor rumah (mis. F1/01) atau nama warga..."
+            class="w-full sm:max-w-xs px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          <div class="inline-flex rounded-xl bg-slate-100 p-1">
+            <button type="button" id="filterSemua" onclick="setFilterStatus('ALL')"
+              class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm cursor-pointer">Semua</button>
+            <button type="button" id="filterLunas" onclick="setFilterStatus('LUNAS')"
+              class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 cursor-pointer">Lunas</button>
+            <button type="button" id="filterBelum" onclick="setFilterStatus('BELUM')"
+              class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 cursor-pointer">Belum Bayar</button>
+          </div>
+        </div>
+
+        <button id="addWargaBtn" type="button" onclick="openWargaModal()"
+          class="hidden items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer">
+          + Tambah Rumah / Warga
+        </button>
+      </div>
+
+      <div id="wargaGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- TAB 2: KAS & PENGELUARAN -->
+    <section id="sectionKas" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Catatan Pengeluaran Kas Blok F</h2>
+            <p class="text-xs text-slate-500">Rekap pengeluaran operasional kebersihan, keamanan, fasilitas, dan sosial lingkungan</p>
+          </div>
+          <button id="addExpenseBtn" type="button" onclick="openExpenseModal()"
+            class="hidden items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer no-print">
+            + Catat Pengeluaran
+          </button>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500">
+                <th class="py-2.5 px-3">Tanggal</th>
+                <th class="py-2.5 px-3">Periode</th>
+                <th class="py-2.5 px-3">Keperluan / Uraian</th>
+                <th class="py-2.5 px-3">Kategori</th>
+                <th class="py-2.5 px-3 text-right">Nominal</th>
+                <th id="thAksiKas" class="py-2.5 px-3 text-right hidden no-print">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="expenseTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL: TAMBAH / EDIT WARGA -->
+  <div id="wargaModal" class="fixed inset-0 bg-slate-950/60 hidden items-center justify-center p-4 z-50 no-print">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+      <h3 id="wargaModalTitle" class="text-lg font-extrabold text-slate-900">Tambah Data Warga Blok F</h3>
+      <form onsubmit="submitWargaForm(event)" class="mt-4 space-y-3">
+        <input type="hidden" id="editWargaId" />
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Nomor Rumah</label>
+            <input id="wargaNoRumah" type="text" required placeholder="F1/01"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Iuran Wajib / Bln (Rp)</label>
+            <input id="wargaIuran" type="number" required min="0" step="1000" value="100000"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Nama Kepala Keluarga / Penghuni</label>
+          <input id="wargaNama" type="text" required placeholder="Nama lengkap warga"
+            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Nomor WhatsApp</label>
+          <input id="wargaWa" type="text" placeholder="081234567890"
+            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Keterangan Hunian</label>
+          <input id="wargaKet" type="text" placeholder="Dihuni / Rumah Singgah / Usaha"
+            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+        </div>
+        <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+          <button id="deleteWargaBtn" type="button" onclick="deleteCurrentWarga()"
+            class="hidden px-3.5 py-2 rounded-xl text-xs font-bold text-rose-600 hover:bg-rose-50 cursor-pointer">Hapus Warga</button>
+          <div class="flex gap-2 ml-auto">
+            <button type="button" onclick="closeWargaModal()" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer">Batal</button>
+            <button type="submit" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-700 hover:bg-emerald-800 text-white cursor-pointer">Simpan Data</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: BAYAR IURAN -->
+  <div id="bayarModal" class="fixed inset-0 bg-slate-950/60 hidden items-center justify-center p-4 z-50 no-print">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+      <h3 class="text-lg font-extrabold text-slate-900">Catat Pembayaran Iuran</h3>
+      <p id="bayarWargaInfo" class="text-xs text-slate-600 mt-1 font-medium"></p>
+      <form onsubmit="submitBayarForm(event)" class="mt-4 space-y-3">
+        <input type="hidden" id="bayarWargaId" />
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Nominal Bayar (Rp)</label>
+            <input id="bayarNominal" type="number" required min="1000" step="1000"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal Bayar</label>
+            <input id="bayarTanggal" type="date" required
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Metode Pembayaran</label>
+          <select id="bayarMetode" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
+            <option value="Transfer Bank">Transfer Bank</option>
+            <option value="QRIS">QRIS</option>
+            <option value="Tunai">Tunai</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Catatan (Opsional)</label>
+          <input id="bayarCatatan" type="text" placeholder="Contoh: Lunas + kas sampah"
+            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+        </div>
+        <div class="flex justify-end gap-2 pt-3">
+          <button type="button" onclick="closeBayarModal()" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer">Batal</button>
+          <button type="submit" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-700 hover:bg-emerald-800 text-white cursor-pointer">Simpan Pembayaran</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: KUITANSI DIGITAL -->
+  <div id="receiptModal" class="fixed inset-0 bg-slate-950/60 hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 print-area">
+      <div class="flex items-start justify-between border-b border-dashed border-slate-300 pb-4">
+        <div>
+          <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-50 text-emerald-800">Kuitansi Digital</span>
+          <h3 class="text-base font-extrabold text-slate-900 mt-1">Cikarang Griya Pratama - Blok F</h3>
+          <p id="receiptNo" class="text-xs text-slate-500 mt-0.5"></p>
+        </div>
+        <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">LUNAS</span>
+      </div>
+
+      <div id="receiptBody" class="py-4 space-y-2 text-sm"></div>
+
+      <div class="border-t border-dashed border-slate-300 pt-4 flex flex-wrap justify-end gap-2 no-print">
+        <button type="button" onclick="closeReceiptModal()" class="px-3.5 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer">Tutup</button>
+        <button type="button" onclick="window.print()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#0f3d2b] hover:bg-[#15523a] text-white cursor-pointer">Cetak / PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: TAMBAH PENGELUARAN -->
+  <div id="expenseModal" class="fixed inset-0 bg-slate-950/60 hidden items-center justify-center p-4 z-50 no-print">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+      <h3 class="text-lg font-extrabold text-slate-900">Catat Pengeluaran Kas Blok F</h3>
+      <form onsubmit="submitExpenseForm(event)" class="mt-4 space-y-3">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal</label>
+            <input id="expenseTanggal" type="date" required
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Nominal (Rp)</label>
+            <input id="expenseNominal" type="number" required min="1000" step="1000"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Kategori</label>
+          <select id="expenseKategori" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
+            <option value="Keamanan & Lingkungan">Keamanan & Lingkungan</option>
+            <option value="Kebersihan & Sampah">Kebersihan & Sampah</option>
+            <option value="Penerangan & Fasilitas">Penerangan & Fasilitas</option>
+            <option value="Sosial & Kegiatan">Sosial & Kegiatan</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Keperluan / Uraian</label>
+          <input id="expenseUraian" type="text" required placeholder="Contoh: Angkut sampah & lampu jalan Blok F"
+            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+        </div>
+        <div class="flex justify-end gap-2 pt-3">
+          <button type="button" onclick="closeExpenseModal()" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer">Batal</button>
+          <button type="submit" class="px-4 py-2 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white cursor-pointer">Simpan Pengeluaran</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cgp_blok_f_iuran_v2';
+    const DEFAULT_PIN = '123456';
+
+    const PERIODES = [
+      '2026-12', '2026-11', '2026-10', '2026-09'
+    ];
+
+    const DEFAULT_WARGA = [
+      { id: 'w1', noRumah: 'F1/01', nama: 'Bpk. Hendra Wijaya', wa: '081280001101', iuran: 100000, keterangan: 'Dihuni' },
+      { id: 'w2', noRumah: 'F1/02', nama: 'Bpk. Rizky Pratama', wa: '081280001102', iuran: 100000, keterangan: 'Dihuni' },
+      { id: 'w3', noRumah: 'F1/03', nama: 'Ibu Siti Rahmawati', wa: '081280001103', iuran: 100000, keterangan: 'Dihuni' },
+      { id: 'w4', noRumah: 'F2/01', nama: 'Bpk. Dimas Saputra', wa: '081280001104', iuran: 100000, keterangan: 'Dihuni' },
+      { id: 'w5', noRumah: 'F2/02', nama: 'Bpk. Arif Nugroho', wa: '081280001105', iuran: 100000, keterangan: 'Dihuni' },
+      { id: 'w6', noRumah: 'F2/03', nama: 'Ibu Maya Kusuma', wa: '081280001106', iuran: 75000, keterangan: 'Rumah Singgah' }
+    ];
+
+    const DEFAULT_PAYMENTS = {
+      '2026-12': {
+        w1: { nominal: 100000, tanggal: '2026-12-01', metode: 'Transfer Bank', catatan: 'Lunas Desember' },
+        w2: { nominal: 100000, tanggal: '2026-12-01', metode: 'QRIS', catatan: 'Lunas Desember' }
+      }
+    };
+
+    const DEFAULT_EXPENSES = [
+      { id: 'e1', periode: '2026-12', tanggal: '2026-12-01', kategori: 'Kebersihan & Sampah', uraian: 'Iuran kebersihan & pengangkutan sampah Blok F', nominal: 85000 }
+    ];
+
+    let state = {
+      periode: '2026-12',
+      isAdmin: false,
+      adminPin: DEFAULT_PIN,
+      customLogo: '',
+      filterStatus: 'ALL',
+      activeTab: 'warga',
+      warga: DEFAULT_WARGA,
+      payments: DEFAULT_PAYMENTS,
+      expenses: DEFAULT_EXPENSES
+    };
+
+    function loadFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        state = {
+          ...state,
+          periode: parsed.periode || state.periode,
+          isAdmin: false,
+          adminPin: parsed.adminPin || DEFAULT_PIN,
+          customLogo: parsed.customLogo || '',
+          filterStatus: parsed.filterStatus || 'ALL',
+          activeTab: parsed.activeTab || 'warga',
+          warga: Array.isArray(parsed.warga) && parsed.warga.length ? parsed.warga : DEFAULT_WARGA,
+          payments: parsed.payments && typeof parsed.payments === 'object' ? parsed.payments : DEFAULT_PAYMENTS,
+          expenses: Array.isArray(parsed.expenses) ? parsed.expenses : DEFAULT_EXPENSES
+        };
+      } catch (err) {
+        console.error('Gagal memuat data:', err);
+      }
+    }
+
+    function saveToStorage() {
+      try {
+        const toSave = {
+          periode: state.periode,
+          adminPin: state.adminPin,
+          customLogo: state.customLogo,
+          filterStatus: state.filterStatus,
+          activeTab: state.activeTab,
+          warga: state.warga,
+          payments: state.payments,
+          expenses: state.expenses
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+      } catch (err) {
+        console.error('Gagal menyimpan data:', err);
+      }
+    }
+
+    function formatRupiah(num) {
+      return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
+    }
+
+    function formatPeriodeLabel(ym) {
+      const [y, m] = ym.split('-');
+      const months = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+      return (months[parseInt(m, 10) - 1] || m) + ' ' + y;
+    }
+
+    function formatWaNumber(raw) {
+      let clean = (raw || '').replace(/\D/g, '');
+      if (clean.startsWith('0')) clean = '62' + clean.slice(1);
+      return clean;
+    }
+
+    // Trigger langsung tanpa modal kompleks agar tahan gangguan script/overlay
+    window.toggleAdminDirect = function() {
+      try {
+        if (state.isAdmin) {
+          state.isAdmin = false;
+          renderAll();
+          return;
+        }
+        const pin = window.prompt('Masukkan PIN Admin (bawaan: 123456):');
+        if (pin === null) return;
+        if (String(pin).trim() === String(state.adminPin)) {
+          state.isAdmin = true;
+          renderAll();
+        } else {
+          window.alert('PIN Admin salah.');
+        }
+      } catch (err) {
+        console.error('Error toggle admin:', err);
+        window.alert('Terjadi kendala saat membuka mode admin: ' + err.message);
+      }
+    };
+
+    function gantiPinLangsung() {
+      if (!state.isAdmin) return;
+      const lama = window.prompt('Masukkan PIN Admin saat ini:');
+      if (lama === null) return;
+      if (String(lama).trim() !== String(state.adminPin)) {
+        window.alert('PIN lama tidak sesuai.');
+        return;
+      }
+      const baru = window.prompt('Masukkan PIN Admin baru (minimal 4 karakter):');
+      if (baru === null) return;
+      if (String(baru).trim().length < 4) {
+        window.alert('PIN baru minimal 4 karakter.');
+        return;
+      }
+      state.adminPin = String(baru).trim();
+      saveToStorage();
+      window.alert('PIN Admin berhasil diperbarui.');
+    }
+
+    function populatePeriodeSelect() {
+      const sel = document.getElementById('periodeSelect');
+      if (!sel) return;
+      sel.innerHTML = PERIODES.map(p => `<option value="${p}" ${p === state.periode ? 'selected' : ''}>${formatPeriodeLabel(p)}</option>`).join('');
+    }
+
+    function changePeriode(val) {
+      state.periode = val;
+      saveToStorage();
+      renderAll();
+    }
+
+    function applyLogoUI() {
+      const img = document.getElementById('appLogoImg');
+      const svg = document.getElementById('defaultLogoSvg');
+      const resetBtn = document.getElementById('resetCustomLogoBtn');
+      if (!img || !svg || !resetBtn) return;
+      if (state.customLogo) {
+        img.src = state.customLogo;
+        img.classList.remove('hidden');
+        svg.classList.add('hidden');
+        if (state.isAdmin) resetBtn.classList.remove('hidden');
+        else resetBtn.classList.add('hidden');
+      } else {
+        img.src = '';
+        img.classList.add('hidden');
+        svg.classList.remove('hidden');
+        resetBtn.classList.add('hidden');
+      }
+    }
+
+    function handleLogoAction() {
+      if (state.isAdmin) openLogoUpload();
+    }
+
+    function openLogoUpload() {
+      if (!state.isAdmin) return;
+      document.getElementById('logoFileInput').click();
+    }
+
+    function handleLogoFile(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const image = new Image();
+        image.onload = function() {
+          const canvas = document.createElement('canvas');
+          const maxSize = 240;
+          let w = image.width;
+          let h = image.height;
+          if (w > h && w > maxSize) { h = (h * maxSize) / w; w = maxSize; }
+          else if (h > maxSize) { w = (w * maxSize) / h; h = maxSize; }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(image, 0, 0, w, h);
+          state.customLogo = canvas.toDataURL('image/png', 0.85);
+          saveToStorage();
+          applyLogoUI();
+        };
+        image.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetCustomLogo() {
+      if (!state.isAdmin) return;
+      state.customLogo = '';
+      saveToStorage();
+      applyLogoUI();
+    }
+
+    function applyRoleUI() {
+      const dot = document.getElementById('roleBadgeDot');
+      const badgeText = document.getElementById('roleBadgeText');
+      const toggleLabel = document.getElementById('adminToggleLabel');
+      const exportBtn = document.getElementById('exportCsvBtn');
+      const changePinBtn = document.getElementById('changePinBtn');
+      const uploadLogoBtn = document.getElementById('uploadLogoBtn');
+      const addWargaBtn = document.getElementById('addWargaBtn');
+      const addExpenseBtn = document.getElementById('addExpenseBtn');
+      const thAksiKas = document.getElementById('thAksiKas');
+      const bannerTitle = document.getElementById('bannerTitle');
+      const bannerDesc = document.getElementById('bannerDesc');
+
+      if (state.isAdmin) {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-300';
+        badgeText.textContent = 'MODE ADMIN AKTIF';
+        toggleLabel.textContent = 'Keluar Admin';
+        exportBtn.classList.remove('hidden');
+        exportBtn.classList.add('inline-flex');
+        changePinBtn.classList.remove('hidden');
+        changePinBtn.classList.add('inline-flex');
+        uploadLogoBtn.classList.remove('hidden');
+        addWargaBtn.classList.remove('hidden');
+        addWargaBtn.classList.add('inline-flex');
+        addExpenseBtn.classList.remove('hidden');
+        addExpenseBtn.classList.add('inline-flex');
+        thAksiKas.classList.remove('hidden');
+        bannerTitle.textContent = 'Mode Pengurus / Admin:';
+        bannerDesc.textContent = 'Anda dapat menambah/mengedit data warga, mencatat/membatalkan pembayaran iuran, mencatat pengeluaran kas, mengganti PIN/logo, dan mengekspor CSV.';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-300';
+        badgeText.textContent = 'MODE WARGA (LIHAT SAJA)';
+        toggleLabel.textContent = 'Login Admin';
+        exportBtn.classList.add('hidden');
+        exportBtn.classList.remove('inline-flex');
+        changePinBtn.classList.add('hidden');
+        changePinBtn.classList.remove('inline-flex');
+        uploadLogoBtn.classList.add('hidden');
+        addWargaBtn.classList.add('hidden');
+        addWargaBtn.classList.remove('inline-flex');
+        addExpenseBtn.classList.add('hidden');
+        addExpenseBtn.classList.remove('inline-flex');
+        thAksiKas.classList.add('hidden');
+        bannerTitle.textContent = 'Tampilan Warga:';
+        bannerDesc.textContent = 'Anda dapat men-scroll dan memeriksa status iuran warga Blok F (Lunas / Belum Bayar) serta membuka kuitansi rumah yang sudah lunas. Input warga, pembayaran, pengeluaran kas, dan ekspor CSV khusus Admin.';
+      }
+      applyLogoUI();
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      saveToStorage();
+      const tabWarga = document.getElementById('tabWargaBtn');
+      const tabKas = document.getElementById('tabKasBtn');
+      const secWarga = document.getElementById('sectionWarga');
+      const secKas = document.getElementById('sectionKas');
+
+      if (tab === 'warga') {
+        tabWarga.className = 'px-4 py-2 rounded-xl text-sm font-bold bg-[#0f3d2b] text-white shadow-sm cursor-pointer';
+        tabKas.className = 'px-4 py-2 rounded-xl text-sm font-bold bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 cursor-pointer';
+        secWarga.classList.remove('hidden');
+        secKas.classList.add('hidden');
+      } else {
+        tabKas.className = 'px-4 py-2 rounded-xl text-sm font-bold bg-[#0f3d2b] text-white shadow-sm cursor-pointer';
+        tabWarga.className = 'px-4 py-2 rounded-xl text-sm font-bold bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 cursor-pointer';
+        secKas.classList.remove('hidden');
+        secWarga.classList.add('hidden');
+      }
+    }
+
+    function setFilterStatus(status) {
+      state.filterStatus = status;
+      saveToStorage();
+      const map = { ALL: 'filterSemua', LUNAS: 'filterLunas', BELUM: 'filterBelum' };
+      Object.entries(map).forEach(([k, id]) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (k === status) {
+          el.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm cursor-pointer';
+        } else {
+          el.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 cursor-pointer';
+        }
+      });
+      renderWarga();
+    }
+
+    function renderSummary() {
+      let totalMasukSemua = 0;
+      Object.values(state.payments || {}).forEach(periodObj => {
+        Object.values(periodObj || {}).forEach(p => {
+          totalMasukSemua += Number(p.nominal || 0);
+        });
+      });
+
+      const totalKeluarSemua = (state.expenses || []).reduce((acc, e) => acc + Number(e.nominal || 0), 0);
+      const saldoBersih = totalMasukSemua - totalKeluarSemua;
+
+      const periodPayments = state.payments?.[state.periode] || {};
+      const masukBulanIni = Object.values(periodPayments).reduce((acc, p) => acc + Number(p.nominal || 0), 0);
+      const keluarBulanIni = (state.expenses || [])
+        .filter(e => e.periode === state.periode)
+        .reduce((acc, e) => acc + Number(e.nominal || 0), 0);
+
+      const totalRumah = state.warga.length;
+      const jumlahLunas = state.warga.filter(w => Boolean(periodPayments[w.id])).length;
+      const persen = totalRumah > 0 ? Math.round((jumlahLunas / totalRumah) * 100) : 0;
+
+      document.getElementById('totalSaldoKas').textContent = formatRupiah(saldoBersih);
+      document.getElementById('pemasukanBulanIni').textContent = formatRupiah(masukBulanIni);
+      document.getElementById('pengeluaranBulanIni').textContent = formatRupiah(keluarBulanIni);
+      document.getElementById('labelPeriodeMasuk').textContent = 'Periode ' + formatPeriodeLabel(state.periode);
+      document.getElementById('labelPeriodeKeluar').textContent = 'Periode ' + formatPeriodeLabel(state.periode);
+      document.getElementById('ringkasanJumlahLunas').textContent = `${jumlahLunas} / ${totalRumah} Rumah`;
+      document.getElementById('persenLunas').textContent = `${persen}%`;
+      document.getElementById('progressBarLunas').style.width = `${persen}%`;
+    }
+
+    function renderWarga() {
+      const q = (document.getElementById('searchWarga')?.value || '').toLowerCase().trim();
+      const periodPayments = state.payments?.[state.periode] || {};
+
+      const filtered = state.warga.filter(w => {
+        const isLunas = Boolean(periodPayments[w.id]);
+        if (state.filterStatus === 'LUNAS' && !isLunas) return false;
+        if (state.filterStatus === 'BELUM' && isLunas) return false;
+        if (!q) return true;
+        return (w.noRumah || '').toLowerCase().includes(q) || (w.nama || '').toLowerCase().includes(q);
+      });
+
+      const grid = document.getElementById('wargaGrid');
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-8 text-center text-sm text-slate-500 border border-slate-200">Tidak ada data warga yang cocok dengan filter saat ini.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(w => {
+        const pay = periodPayments[w.id];
+        const isLunas = Boolean(pay);
+        const waClean = formatWaNumber(w.wa);
+
+        const badge = isLunas
+          ? `<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-extrabold">LUNAS</span>`
+          : `<span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-extrabold">BELUM BAYAR</span>`;
+
+        const editBtn = state.isAdmin
+          ? `<button type="button" onclick="openWargaModal('${w.id}')" title="Edit Warga" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-800 cursor-pointer">
+               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                 <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+               </svg>
+             </button>`
+          : '';
+
+        let actionButtons = '';
+        if (isLunas) {
+          const msg = encodeURIComponent(
+            `Assalamu'alaikum *${w.nama}* (Rumah *${w.noRumah}* - Cikarang Griya Pratama Blok F).\nTerima kasih, iuran bulanan periode *${formatPeriodeLabel(state.periode)}* sebesar *${formatRupiah(pay.nominal)}* (${pay.metode}) telah kami terima.`
+          );
+          const waBtn = waClean
+            ? `<a href="https://wa.me/${waClean}?text=${msg}" target="_blank" rel="noopener"
+                 class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold border border-emerald-200">WA Kuitansi</a>`
+            : '';
+          const unpayBtn = state.isAdmin
+            ? `<button type="button" onclick="batalBayar('${w.id}')" class="px-2.5 py-1.5 rounded-xl text-xs font-bold text-rose-600 hover:bg-rose-50 cursor-pointer">Batalkan</button>`
+            : '';
+
+          actionButtons = `
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100">
+              <button type="button" onclick="openReceipt('${w.id}')"
+                class="px-3 py-1.5 rounded-xl bg-[#0f3d2b] hover:bg-[#15523a] text-white text-xs font-bold cursor-pointer">Lihat Kuitansi</button>
+              <div class="flex items-center gap-1.5">
+                ${waBtn}
+                ${unpayBtn}
+              </div>
+            </div>
+          `;
+        } else if (state.isAdmin) {
+          const msgTagih = encodeURIComponent(
+            `Assalamu'alaikum *${w.nama}* (Rumah *${w.noRumah}* - Cikarang Griya Pratama Blok F).\nMengingatkan informasi iuran bulanan periode *${formatPeriodeLabel(state.periode)}* sebesar *${formatRupiah(w.iuran)}*. Terima kasih.`
+          );
+          const tagihBtn = waClean
+            ? `<a href="https://wa.me/${waClean}?text=${msgTagih}" target="_blank" rel="noopener"
+                 class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-bold border border-amber-200">Tagih WA</a>`
+            : '';
+
+          actionButtons = `
+            <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100">
+              <button type="button" onclick="openBayarModal('${w.id}')"
+                class="px-3.5 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer">Catat Bayar</button>
+              ${tagihBtn}
+            </div>
+          `;
+        } else {
+          actionButtons = `
+            <div class="pt-3 border-t border-slate-100 text-xs text-slate-400">
+              Menunggu pencatatan pembayaran oleh Admin
+            </div>
+          `;
+        }
+
+        return `
+          <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="text-xs font-extrabold text-[#0f3d2b] bg-emerald-50 px-2 py-0.5 rounded-md">${w.noRumah}</span>
+                  <h3 class="text-base font-extrabold text-slate-900 mt-1.5">${w.nama}</h3>
+                </div>
+                <div class="flex items-center gap-1">
+                  ${badge}
+                  ${editBtn}
+                </div>
+              </div>
+              <p class="text-xs text-slate-500 mt-1">${w.keterangan || 'Warga Blok F'} • Iuran: <strong class="text-slate-700">${formatRupiah(w.iuran)}</strong></p>
+              ${isLunas ? `<p class="text-xs text-emerald-700 font-semibold mt-1.5">Dibayar: ${formatRupiah(pay.nominal)} (${pay.metode} • ${pay.tanggal})</p>` : ''}
+            </div>
+            ${actionButtons}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderExpenses() {
+      const tbody = document.getElementById('expenseTableBody');
+      const list = (state.expenses || []).filter(e => e.periode === state.periode);
+
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-xs text-slate-500">Belum ada pengeluaran tercatat pada periode ${formatPeriodeLabel(state.periode)}.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map(e => {
+        const aksiCell = state.isAdmin
+          ? `<td class="py-2.5 px-3 text-right no-print">
+               <button type="button" onclick="deleteExpense('${e.id}')" class="text-xs font-bold text-rose-600 hover:underline cursor-pointer">Hapus</button>
+             </td>`
+          : '';
+        return `
+          <tr>
+            <td class="py-2.5 px-3 text-xs text-slate-600 whitespace-nowrap">${e.tanggal}</td>
+            <td class="py-2.5 px-3 text-xs text-slate-600 whitespace-nowrap">${formatPeriodeLabel(e.periode)}</td>
+            <td class="py-2.5 px-3 font-semibold text-slate-800">${e.uraian}</td>
+            <td class="py-2.5 px-3 text-xs text-slate-600">${e.kategori}</td>
+            <td class="py-2.5 px-3 text-right font-bold text-rose-600 whitespace-nowrap">${formatRupiah(e.nominal)}</td>
+            ${aksiCell}
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function openWargaModal(wargaId = null) {
+      if (!state.isAdmin) return;
+      const modal = document.getElementById('wargaModal');
+      const title = document.getElementById('wargaModalTitle');
+      const delBtn = document.getElementById('deleteWargaBtn');
+
+      if (wargaId) {
+        const w = state.warga.find(x => x.id === wargaId);
+        if (!w) return;
+        title.textContent = 'Edit Data Warga Blok F';
+        document.getElementById('editWargaId').value = w.id;
+        document.getElementById('wargaNoRumah').value = w.noRumah;
+        document.getElementById('wargaNama').value = w.nama;
+        document.getElementById('wargaWa').value = w.wa || '';
+        document.getElementById('wargaIuran').value = w.iuran || 100000;
+        document.getElementById('wargaKet').value = w.keterangan || '';
+        delBtn.classList.remove('hidden');
+      } else {
+        title.textContent = 'Tambah Data Warga Blok F';
+        document.getElementById('editWargaId').value = '';
+        document.getElementById('wargaNoRumah').value = '';
+        document.getElementById('wargaNama').value = '';
+        document.getElementById('wargaWa').value = '';
+        document.getElementById('wargaIuran').value = 100000;
+        document.getElementById('wargaKet').value = 'Dihuni';
+        delBtn.classList.add('hidden');
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeWargaModal() {
+      const modal = document.getElementById('wargaModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function submitWargaForm(e) {
+      e.preventDefault();
+      if (!state.isAdmin) return;
+      const idVal = document.getElementById('editWargaId').value;
+      const noRumah = document.getElementById('wargaNoRumah').value.trim();
+      const nama = document.getElementById('wargaNama').value.trim();
+      const wa = document.getElementById('wargaWa').value.trim();
+      const iuran = Number(document.getElementById('wargaIuran').value || 0);
+      const keterangan = document.getElementById('wargaKet').value.trim();
+
+      if (idVal) {
+        const idx = state.warga.findIndex(x => x.id === idVal);
+        if (idx !== -1) {
+          state.warga[idx] = { ...state.warga[idx], noRumah, nama, wa, iuran, keterangan };
+        }
+      } else {
+        state.warga.push({
+          id: 'w_' + Date.now(),
+          noRumah,
+          nama,
+          wa,
+          iuran,
+          keterangan
+        });
+      }
+
+      saveToStorage();
+      closeWargaModal();
+      renderAll();
+    }
+
+    function deleteCurrentWarga() {
+      if (!state.isAdmin) return;
+      const idVal = document.getElementById('editWargaId').value;
+      if (!idVal) return;
+      if (!confirm('Hapus data warga ini?')) return;
+      state.warga = state.warga.filter(x => x.id !== idVal);
+      saveToStorage();
+      closeWargaModal();
+      renderAll();
+    }
+
+    function openBayarModal(wargaId) {
+      if (!state.isAdmin) return;
+      const w = state.warga.find(x => x.id === wargaId);
+      if (!w) return;
+      document.getElementById('bayarWargaId').value = w.id;
+      document.getElementById('bayarWargaInfo').textContent = `${w.noRumah} — ${w.nama} (${formatPeriodeLabel(state.periode)})`;
+      document.getElementById('bayarNominal').value = w.iuran || 100000;
+      document.getElementById('bayarTanggal').value = new Date().toISOString().slice(0, 10);
+      document.getElementById('bayarMetode').value = 'Transfer Bank';
+      document.getElementById('bayarCatatan').value = '';
+      const modal = document.getElementById('bayarModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeBayarModal() {
+      const modal = document.getElementById('bayarModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function submitBayarForm(e) {
+      e.preventDefault();
+      if (!state.isAdmin) return;
+      const wargaId = document.getElementById('bayarWargaId').value;
+      const nominal = Number(document.getElementById('bayarNominal').value || 0);
+      const tanggal = document.getElementById('bayarTanggal').value;
+      const metode = document.getElementById('bayarMetode').value;
+      const catatan = document.getElementById('bayarCatatan').value.trim();
+
+      if (!state.payments[state.periode]) state.payments[state.periode] = {};
+      state.payments[state.periode][wargaId] = { nominal, tanggal, metode, catatan };
+      saveToStorage();
+      closeBayarModal();
+      renderAll();
+    }
+
+    function batalBayar(wargaId) {
+      if (!state.isAdmin) return;
+      if (!confirm('Batalkan catatan pembayaran pada periode ini?')) return;
+      if (state.payments[state.periode]) {
+        delete state.payments[state.periode][wargaId];
+      }
+      saveToStorage();
+      renderAll();
+    }
+
+    function openReceipt(wargaId) {
+      const w = state.warga.find(x => x.id === wargaId);
+      const pay = state.payments?.[state.periode]?.[wargaId];
+      if (!w || !pay) return;
+
+      document.getElementById('receiptNo').textContent = `No. Kuitansi: CGP-F/${state.periode.replace('-', '')}/${w.noRumah}`;
+      document.getElementById('receiptBody').innerHTML = `
+        <div class="flex justify-between"><span class="text-slate-500">Nomor Rumah</span><span class="font-bold text-slate-900">${w.noRumah}</span></div>
+        <div class="flex justify-between"><span class="text-slate-500">Nama Warga</span><span class="font-bold text-slate-900">${w.nama}</span></div>
+        <div class="flex justify-between"><span class="text-slate-500">Periode Iuran</span><span class="font-semibold text-slate-800">${formatPeriodeLabel(state.periode)}</span></div>
+        <div class="flex justify-between"><span class="text-slate-500">Tanggal Bayar</span><span class="font-semibold text-slate-800">${pay.tanggal}</span></div>
+        <div class="flex justify-between"><span class="text-slate-500">Metode</span><span class="font-semibold text-slate-800">${pay.metode}</span></div>
+        ${pay.catatan ? `<div class="flex justify-between"><span class="text-slate-500">Catatan</span><span class="font-semibold text-slate-800">${pay.catatan}</span></div>` : ''}
+        <div class="flex justify-between pt-2 border-t border-slate-200 text-base">
+          <span class="font-bold text-slate-900">Total Diterima</span>
+          <span class="font-extrabold text-emerald-700">${formatRupiah(pay.nominal)}</span>
+        </div>
+      `;
+
+      const modal = document.getElementById('receiptModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeReceiptModal() {
+      const modal = document.getElementById('receiptModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openExpenseModal() {
+      if (!state.isAdmin) return;
+      document.getElementById('expenseTanggal').value = new Date().toISOString().slice(0, 10);
+      document.getElementById('expenseNominal').value = '';
+      document.getElementById('expenseKategori').value = 'Keamanan & Lingkungan';
+      document.getElementById('expenseUraian').value = '';
+      const modal = document.getElementById('expenseModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeExpenseModal() {
+      const modal = document.getElementById('expenseModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function submitExpenseForm(e) {
+      e.preventDefault();
+      if (!state.isAdmin) return;
+      const tanggal = document.getElementById('expenseTanggal').value;
+      const nominal = Number(document.getElementById('expenseNominal').value || 0);
+      const kategori = document.getElementById('expenseKategori').value;
+      const uraian = document.getElementById('expenseUraian').value.trim();
+
+      state.expenses.unshift({
+        id: 'e_' + Date.now(),
+        periode: state.periode,
+        tanggal,
+        kategori,
+        uraian,
+        nominal
+      });
+      saveToStorage();
+      closeExpenseModal();
+      renderAll();
+    }
+
+    function deleteExpense(expenseId) {
+      if (!state.isAdmin) return;
+      if (!confirm('Hapus catatan pengeluaran ini?')) return;
+      state.expenses = state.expenses.filter(e => e.id !== expenseId);
+      saveToStorage();
+      renderAll();
+    }
+
+    function exportToCSV() {
+      if (!state.isAdmin) {
+        alert('Ekspor CSV khusus Admin.');
+        return;
+      }
+
+      const periodPayments = state.payments?.[state.periode] || {};
+      const rows = [
+        ['Perumahan', 'Cikarang Griya Pratama - Blok F'],
+        ['Periode', formatPeriodeLabel(state.periode)],
+        [],
+        ['No Rumah', 'Nama Warga', 'Keterangan', 'Iuran Wajib', 'Status', 'Nominal Bayar', 'Tanggal Bayar', 'Metode', 'Catatan']
+      ];
+
+      state.warga.forEach(w => {
+        const pay = periodPayments[w.id];
+        rows.push([
+          w.noRumah,
+          w.nama,
+          w.keterangan || '',
+          w.iuran || 0,
+          pay ? 'LUNAS' : 'BELUM BAYAR',
+          pay ? pay.nominal : 0,
+          pay ? pay.tanggal : '',
+          pay ? pay.metode : '',
+          pay ? (pay.catatan || '') : ''
+        ]);
+      });
+
+      rows.push([]);
+      rows.push(['PENGELUARAN KAS PERIODE INI']);
+      rows.push(['Tanggal', 'Kategori', 'Keperluan / Uraian', 'Nominal']);
+      (state.expenses || []).filter(e => e.periode === state.periode).forEach(e => {
+        rows.push([e.tanggal, e.kategori, e.uraian, e.nominal]);
+      });
+
+      const csvContent = rows.map(r => r.map(cell => `"${String(cell ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob(['\uFEFF' + csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `iuran-cgp-blok-f-${state.periode}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+
+    function renderAll() {
+      applyRoleUI();
+      renderSummary();
+      renderWarga();
+      renderExpenses();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadFromStorage();
+      populatePeriodeSelect();
+      setFilterStatus(state.filterStatus);
+      switchTab(state.activeTab);
+      renderAll();
+
+      const btn = document.getElementById('adminToggleBtn');
+      if (btn) {
+        btn.addEventListener('click', function(ev) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          window.toggleAdminDirect();
+        });
+      }
+    });
+  </script>
+</body>
+</html>
